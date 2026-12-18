@@ -55,6 +55,21 @@ against the local Firebase emulators (see "Try it locally").
 
 Then deploy: `npm --prefix functions install && firebase deploy`.
 
+## Run it on your phone
+
+Voice, push and the share sheet need a development build (`expo-dev-client`), not Expo Go.
+EAS builds it in the cloud, so this works from Windows too.
+
+```bash
+cd app
+npx eas build --profile development --platform ios      # or android
+npx expo start --dev-client                              # then open the Tend dev build
+```
+
+A development build loads its JavaScript from `npx expo start` on your computer, which
+reads `app/.env`. Preview and production builds don't see `.env` (it is git-ignored),
+so add the same `EXPO_PUBLIC_*` values as EAS environment variables before building them.
+
 ## Try it locally
 
 ```bash
