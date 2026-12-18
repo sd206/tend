@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.expo/
+dist/
+web-build/
+lib/
+ios/
+android/
+.firebase/
+functions/.secret.local
+functions/.runtimeconfig.json
+coverage/
+.DS_Store
