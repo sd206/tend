@@ -1,0 +1,31 @@
+{
+  "name": "tend-functions",
+  "private": true,
+  "description": "Tend Cloud Functions: research engine, transcription, journal.",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "copy-model": "node scripts/copy-model.mjs",
+    "prebuild": "npm run copy-model",
+    "build": "tsc -p tsconfig.build.json",
+    "pretest": "npm run copy-model",
+    "test": "vitest run",
+    "lint": "npm run copy-model && tsc --noEmit -p tsconfig.json",
+    "serve": "npm run build && firebase emulators:start --only functions,firestore,storage,auth",
+    "deploy": "firebase deploy --only functions"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "firebase-admin": "^14.7.0",
+    "firebase-functions": "^7.4.1",
+    "openai": "^7.77.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  }
+}

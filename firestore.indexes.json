@@ -1,0 +1,30 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "ideas",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        { "fieldPath": "researchTiming", "order": "ASCENDING" },
+        { "fieldPath": "researchStatus", "order": "ASCENDING" },
+        { "fieldPath": "createdAt", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "ideas",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "researchTiming", "order": "ASCENDING" },
+        { "fieldPath": "researchStatus", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "research",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        { "fieldPath": "timing", "order": "ASCENDING" },
+        { "fieldPath": "status", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}
