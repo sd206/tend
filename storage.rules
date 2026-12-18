@@ -1,0 +1,19 @@
+rules_version = '2';
+
+// Voice memos: users/{uid}/audio/{file}, owner only, audio types, max 25 MB
+// (the OpenAI transcription upload limit).
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /users/{uid}/audio/{fileName} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.size < 25 * 1024 * 1024
+        && request.resource.contentType.matches('audio/.*');
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
